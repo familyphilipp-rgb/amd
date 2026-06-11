@@ -87,8 +87,13 @@ If ComfyUI runs on a different host/port (e.g. a separate machine on your LAN), 
 `.mcp.json` and change the `COMFYUI_URL` value, e.g. `http://192.168.1.50:8188`.
 
 Restart Claude Code (or run `claude mcp list`) so it picks up the new server. You should
-see `comfyui-local` listed with three tools: `generate_video`, `check_video_status`,
-`list_models`.
+see `comfyui-local` listed with four tools: `generate_video`, `check_video_status`,
+`download_video`, `list_models`.
+
+For best results, also use the **`local-text2video`** project skill
+(`.agents/skills/local-text2video/SKILL.md`) — it knows how to craft good HunyuanVideo
+prompts (optionally borrowing cinema framing from `cinema-worldbuilder-pro-2.0`) and
+runs the full generate -> poll -> download flow.
 
 ## 7. Generate a video
 
@@ -96,9 +101,11 @@ Just ask, e.g.:
 
 > Generate a local video of a fox running through a snowy forest using comfyui-local.
 
-Claude will call `generate_video(prompt=...)`, get back a `prompt_id`, then poll with
-`check_video_status(prompt_id)` until it returns a download link
-(`http://127.0.0.1:8188/view?filename=...`).
+Claude will call `generate_video(prompt=...)`, get back a `prompt_id`, poll with
+`check_video_status(prompt_id)` until `status: completed`, then call
+`download_video(prompt_id)` to save the MP4 to disk (default
+`~/local-video-outputs/`, override with the `LOCAL_VIDEO_OUTPUT_DIR` env var in
+`.mcp.json`).
 
 ### Tuning
 

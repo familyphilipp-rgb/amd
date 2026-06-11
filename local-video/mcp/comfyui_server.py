@@ -17,6 +17,7 @@ from mcp.server.fastmcp import FastMCP
 
 COMFYUI_URL = os.environ.get("COMFYUI_URL", "http://127.0.0.1:8188").rstrip("/")
 WORKFLOW_PATH = Path(__file__).resolve().parent.parent / "workflows" / "hunyuan_text2video_fp8.json"
+DOWNLOAD_DIR = Path(os.environ.get("LOCAL_VIDEO_OUTPUT_DIR", Path.home() / "local-video-outputs"))
 
 mcp = FastMCP("comfyui-local")
 
@@ -158,6 +159,56 @@ def check_video_status(prompt_id: str) -> str:
         )
         lines.append(f"  - {rel}\n    {url}")
     return "\n".join(lines)
+
+
+@mcp.tool()
+def download_video(prompt_id: str) -> str:
+    """Download the finished output(s) of a completed job to local disk.
+
+    Args:
+        prompt_id: The id returned by generate_video. The job must already be
+            "completed" (check with check_video_status first).
+
+    Returns:
+        Local file path(s) of the downloaded video(s).
+    """
+    try:
+        history = _get_json(f"/history/{prompt_id}")
+    except urllib.error.URLError as e:
+        return f"Could not reach ComfyUI at {COMFYUI_URL}: {e}"
+
+    if prompt_id not in history:
+        return "Job not found in history yet. Check status with check_video_status first."
+
+    files = []
+    for node_output in history[prompt_id].get("outputs", {}).values():
+        for key in ("gifs", "videos", "images"):
+            files.extend(node_output.get(key, []))
+
+    if not files:
+        return "No output files found for this job yet."
+
+    DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    saved = []
+    for f in files:
+        filename = f.get("filename")
+        subfolder = f.get("subfolder", "")
+        ftype = f.get("type", "output")
+        url = (
+            f"{COMFYUI_URL}/view?"
+            f"filename={urllib.parse.quote(filename)}"
+            f"&subfolder={urllib.parse.quote(subfolder)}"
+            f"&type={ftype}"
+        )
+        dest = DOWNLOAD_DIR / filename
+        try:
+            with urllib.request.urlopen(url, timeout=120) as resp, open(dest, "wb") as out:
+                out.write(resp.read())
+        except (urllib.error.URLError, urllib.error.HTTPError) as e:
+            return f"Failed to download {filename}: {e}"
+        saved.append(str(dest))
+
+    return "Downloaded:\n" + "\n".join(f"  - {p}" for p in saved)
 
 
 @mcp.tool()
