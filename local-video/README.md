@@ -26,15 +26,23 @@ Pinokio is a one-click installer/launcher for local AI apps.
 
 ## 2. Install the required custom node (VideoHelperSuite)
 
-The workflow uses `VHS_VideoCombine` to write an MP4. Easiest way:
+The workflow uses `VHS_VideoCombine` to write an MP4. Easiest way: run `setup.sh` with
+the path to the ComfyUI folder Pinokio created — it clones the node for you:
 
-1. Start ComfyUI once via Pinokio so it generates its folder structure.
-2. In ComfyUI, install **ComfyUI-Manager** if it's not already bundled (Pinokio's
+```bash
+./setup.sh ~/pinokio/api/comfy.git/app/ComfyUI   # adjust to your actual path
+```
+
+(Start ComfyUI once via Pinokio first, so the folder structure exists.)
+
+Alternatively, do it by hand:
+
+1. In ComfyUI, install **ComfyUI-Manager** if it's not already bundled (Pinokio's
    ComfyUI install usually includes it).
-3. Open the Manager -> "Install Custom Nodes" -> search for
+2. Open the Manager -> "Install Custom Nodes" -> search for
    **"ComfyUI-VideoHelperSuite"** -> install -> restart ComfyUI.
 
-Alternatively, clone it manually into `ComfyUI/custom_nodes/`:
+Or clone it manually into `ComfyUI/custom_nodes/`:
 
 ```bash
 git clone https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git
@@ -72,6 +80,8 @@ http://127.0.0.1:8188
 Leave this running in the background.
 
 ## 5. Install the MCP server's Python dependency
+
+Already done if you ran `setup.sh` in step 2. Otherwise:
 
 ```bash
 cd /home/user/amd/local-video/mcp

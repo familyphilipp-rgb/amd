@@ -650,3 +650,7 @@ Before delivering the full prompt to the user, silently run this pass. If anythi
 If the user mentions they have a Banana Pro plate for the environment, want camera grammar to match an existing plate, or are pairing a Seedance prompt with a still they already built in Banana Pro, ask which cinema mode the plate used and lock the matching camera grammar in the Seedance prompt. The two skills share the same five-mode framework — when paired, the still and the video share visual DNA.
 
 Otherwise, do not bring this up. Cinema-worldbuilder operates standalone unless the user invokes the pairing.
+
+## OPTIONAL HANDOFF — LOCAL TEXT-TO-VIDEO
+
+If the user wants to render on their own GPU (free, no Higgsfield credits) instead of submitting to Seedance, hand off to `local-text2video`. That pipeline takes a single flowing paragraph rather than the labeled-block format here — condense the locked Scene & Mood / Movement / World Plate / Sound Bed (drop diegetic sound; HunyuanVideo is silent) / Capture Realism / Camera Capture into one ~40-80 word paragraph, keep the chosen cinema mode's camera grammar and positive-lock instincts, and pass that to `local-text2video`.

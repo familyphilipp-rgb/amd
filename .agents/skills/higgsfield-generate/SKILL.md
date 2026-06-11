@@ -21,7 +21,10 @@ description: |
   attention, retention, distraction risk, and creative
   score. NOT for: Soul Character training (use
   higgsfield-soul-id), product photoshoots, marketplace
-  listing cards, text/chat/TTS tasks.
+  listing cards, text/chat/TTS tasks. If the user has no
+  Higgsfield credits left and just wants a quick local/free
+  text-to-video clip on their own GPU, use local-text2video
+  instead.
 argument-hint: "[prompt-or-analysis-request] [--model <name>] [--image|--video <path-or-id>]"
 allowed-tools: Bash
 ---
