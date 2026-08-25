@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "klotzkette-german-legal-skills": {
+      "source": {
+        "source": "directory",
+        "path": "./plugins/deutsches-recht"
+      }
+    }
+  }
+}

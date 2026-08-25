@@ -25,5 +25,22 @@
       "skillPath": "higgsfield-soul-id/SKILL.md",
       "computedHash": "7cfc9540f5890dac0035f430c820a7db13c14796b2a8d42edb75f373e9e418c1"
     }
+  },
+  "marketplaces": {
+    "klotzkette-german-legal-skills": {
+      "source": "Klotzkette/claude-fuer-deutsches-recht",
+      "sourceType": "github",
+      "sourceCommit": "997ec678ea8afdd60e0175c062c29232caf4f7e7",
+      "sourceVersion": "439.5.1",
+      "vendoredPath": "plugins/deutsches-recht",
+      "pluginCount": 235,
+      "skillCount": 26461,
+      "license": "Apache-2.0 OR MIT",
+      "computedHash": "119b0d4e9cb35ed5ee4e593c77d47a16c400d811a4391faf87c4a966f4baa0b1",
+      "hashExcludes": [
+        "README.md"
+      ],
+      "fileCount": 28649
+    }
   }
 }
